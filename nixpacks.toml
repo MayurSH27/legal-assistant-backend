@@ -1,0 +1,14 @@
+# Nixpacks configuration for Railway deployment
+# This installs Tesseract OCR which is required for photo analysis
+
+[phases.setup]
+aptPkgs = ['tesseract-ocr', 'tesseract-ocr-eng', 'libtesseract-dev']
+
+[phases.install]
+cmds = ['pip install -r requirements.txt']
+
+[phases.build]
+cmds = ['python manage.py collectstatic --noinput']
+
+[start]
+cmd = 'gunicorn backend.wsgi --bind 0.0.0.0:$PORT --workers 2 --timeout 120'
